@@ -21,10 +21,10 @@ The quickest way to get started and follow along is by forking the [VBDemo](http
 
 ## Modules
 
-The system uses compile-time pluggable, runtime selectable .cc and .inc (essentially headers) to add materials, modular geometry parts, and "context" variables that connect them.   
+The system uses compile-time pluggable, runtime selectable .cc and .inc (essentially headers, X-macro headers to be precise) to add materials, modular geometry parts, and "context" variables that connect them.   
 
 ### Recipes
-At present individual modules are not runtime-selectable, in part because not all define a world volume.  Instead, pre-defined recipes are runtime selectable.  Most samples will define a short recipe that simply lists the materials module to load, the base detector module, and supporter modules it needs.  Run-time definable recipes could be added if there's a motivation.  
+At present individual modules are not runtime-selectable, in part because not all define a world volume.  Instead, pre-defined recipes are runtime selectable code.  Most samples will define a short recipe that simply calls the materials module to load, the base detector module, optional supporter modules it needs, and a sample module.  Run-time definable recipes could be added if there's a motivation.  
 
 ### Module basics
 
@@ -46,7 +46,7 @@ MyModuleGeoModule::MyModuleGeoModule()
 ```
 
 and are available to all modules via the context object:
-```plantuml
+```cpp
 context->ConstructGeoModule("MyModule")
 ```
 with the same name as the base name of the constructor. Normally that construct call will be done in a recipe, but it could also be a conditional call in another module. 
